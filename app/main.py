@@ -3,6 +3,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from typing import List
 from datetime import datetime
+from fastapi.responses import FileResponse
 
 from app import models, schemas, crud, utils
 from app.database import engine, Base, get_db
@@ -65,3 +66,8 @@ def sync_offline_reviews(
 def get_new_updates(last_sync: datetime, db: Session = Depends(get_db)):
     """Fetch updates from other users since last_sync."""
     return crud.get_updates_since(db, last_sync=last_sync)
+
+
+@app.get("/")
+async def read_index():
+    return FileResponse("static/index.html")

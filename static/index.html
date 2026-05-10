@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy or Pass</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+  <script defer src="/static/js/db.js"></script>
+  <script defer src="/static/js/camera.js"></script>
+  <script defer src="/static/js/app.js"></script>
+  <script defer>
+    // Register Service Worker for PWA capabilities
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/static/sw.js');
+    }
+  </script>
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Buy or Pass</h1>
+      <div id="sync-indicator" class="offline">● Offline</div>
+    </header>
+
+    <main id="app">
+      <section id="view-list">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search product...">
+        </div>
+        <div id="product-container">
+        </div>
+        <button onclick="showCreateProductForm()" id="btn-show-add" class="fab">+
+        </button>
+      </section>
+
+      <section id="view-add" class="hidden">
+        <div class="camera-container">
+          <video id="camera-stream" autoplay playsinline></video>
+          <button id="btn-capture">📸 Capture</button>
+        </div>
+
+        <form id="form-add-product" onsubmit="handleAddProduct(event)">
+          <input type="text" id="product-name" name="product-name" placeholder="Product Name" required>
+          <select id="product-category" name="product-category" required>
+            <option value="Snacks">Snacks</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Cinema">Cinema</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="actions">
+            <button type="button" id="btn-cancel" onclick="hideCreateProductForm()">Cancel</button>
+            <button type="submit">Save Product</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+
+
+</body>
+
+</html>

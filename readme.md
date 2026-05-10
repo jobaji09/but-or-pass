@@ -26,6 +26,7 @@ A lightweight, personal product ranking application designed to help users decid
 - Infrastructure: Self-hosted on a local server (Raspberry Pi) using Docker.
 - Persistence: Relational database with automated backups.
 - Concurrency: "Last-write-wins" conflict resolution for simultaneous offline edits.
+- Offline Strategy: The app follows an "Offline-First" pattern for reviews. All ratings are committed to IndexedDB via Dexie.js immediately. A Background Sync process (or manual trigger) pushes pending reviews to the /sync/push endpoint once a network connection is detected. New product creation requires an active connection to ensure the Pillow image optimization pipeline is executed on the server.
 
 ## 4. Technical Stack
 - Backend: Python 3.10+ with FastAPI.
