@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{% block title %}Buy or Pass{% endblock %}</title>
+
+    <!-- <link rel="stylesheet" href="/static/styles.css"> -->
+    <link rel="stylesheet" href="/static/stylesv2.css">
+    <link rel="manifest" href="/static/manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dbdad9",
+                        "on-tertiary-fixed": "#002020",
+                        "surface-container-high": "#e9e8e7",
+                        "tertiary-fixed": "#a0f0f0",
+                        "primary-fixed": "#d6e3ff",
+                        "on-secondary-container": "#4e677c",
+                        "on-tertiary-container": "#98e9e8",
+                        "on-secondary-fixed": "#001e30",
+                        "on-surface-variant": "#424752",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-container": "#efeded",
+                        "surface-bright": "#fbf9f8",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary-container": "#cbe6ff",
+                        "surface-tint": "#005db5",
+                        "tertiary-fixed-dim": "#84d4d3",
+                        "secondary-fixed-dim": "#afcae2",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-secondary-fixed-variant": "#30495d",
+                        "secondary": "#486176",
+                        "surface": "#fbf9f8",
+                        "inverse-primary": "#a8c8ff",
+                        "on-primary-fixed": "#001b3d",
+                        "on-primary-container": "#cadcff",
+                        "on-primary-fixed-variant": "#00468b",
+                        "inverse-surface": "#303030",
+                        "tertiary-container": "#036b6b",
+                        "background": "#fbf9f8",
+                        "primary-container": "#005fb8",
+                        "outline": "#727783",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#a8c8ff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c2c6d4",
+                        "surface-variant": "#e4e2e2",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1b1c1c",
+                        "secondary-fixed": "#cbe6ff",
+                        "tertiary": "#005151",
+                        "on-secondary": "#ffffff",
+                        "primary": "#00488d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target": "48px",
+                        "safe-margin": "20px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="bg-background text-on-surface min-h-screen flex flex-col relative overflow-x-hidden max-w-4xl mx-auto">
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% block extra_js %}{% endblock %}
+    <!-- Script global del Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/static/sw.js');
+            });
+        }
+    </script>
+
+</body>
+
+</html>

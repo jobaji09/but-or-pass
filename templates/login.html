@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar - Buy or Pass{% endblock %}
+
+{% block content %}
+<section class="login-view">
+    <div class="login-card">
+        <h2>Bienvenido, Jonathan</h2>
+        <p>Inicia sesión para sincronizar con Mictlán</p>
+        
+        <form action="/login" method="post">
+            <input type="text" name="username" placeholder="Usuario" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

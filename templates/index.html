@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Buy or Pass - Home{% endblock %}
+
+{% block content %}
+<!-- Side Drawer Menu -->
+<div class="fixed inset-0 bg-black/40 z-[60] opacity-0 pointer-events-none" id="drawer-overlay"
+  onclick="toggleDrawer()">
+</div>
+
+<aside
+  class="fixed top-0 left-0 bottom-0 w-[280px] bg-surface z-[70] shadow-2xl -translate-x-full flex flex-col pt-safe-margin"
+  id="side-drawer">
+  <div class="px-safe-margin py-lg border-b border-outline-variant flex justify-between items-center">
+    <h2 class="text-headline-md text-primary font-bold">Buy or Pass</h2>
+    <button class="p-xs hover:bg-surface-variant rounded-full" onclick="toggleDrawer()">
+      <span class="material-symbols-outlined text-on-surface-variant">close</span>
+    </button>
+  </div>
+  <nav class="flex-grow py-md overflow-y-auto">
+    <a class="flex items-center gap-md px-safe-margin py-md hover:bg-surface-variant/30 text-on-surface transition-colors"
+      href="#">
+      <span class="material-symbols-outlined text-primary">home</span>
+      <span class="text-body-lg font-medium">Inicio</span>
+    </a>
+    <a class="flex items-center gap-md px-safe-margin py-md hover:bg-surface-variant/30 text-on-surface transition-colors"
+      href="#">
+      <span class="material-symbols-outlined text-primary">category</span>
+      <span class="text-body-lg font-medium">Categorías de Productos</span>
+    </a>
+    <a class="flex items-center gap-md px-safe-margin py-md hover:bg-surface-variant/30 text-on-surface transition-colors"
+      href="#">
+      <span class="material-symbols-outlined text-primary">article</span>
+      <span class="text-body-lg font-medium">Blog</span>
+    </a>
+    <div class="my-sm border-t border-outline-variant mx-safe-margin"></div>
+    <a class="flex items-center gap-md px-safe-margin py-md hover:bg-surface-variant/30 text-on-surface transition-colors"
+      href="#">
+      <span class="material-symbols-outlined text-primary">account_circle</span>
+      <span class="text-body-lg font-medium">Cuenta Personal</span>
+    </a>
+  </nav>
+  <div class="p-safe-margin mt-auto bg-surface-container-low">
+    <div class="flex items-center gap-sm">
+      <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary">person</span>
+      </div>
+      <div>
+        <p class="text-label-lg font-bold">Usuario Invitado</p>
+        <p class="text-label-sm text-on-surface-variant">Configuración</p>
+      </div>
+    </div>
+  </div>
+</aside>
+<!-- Top Navigation Anchor -->
+<header
+  class="docked full-width top-0 z-50 bg-surface shadow-sm flex justify-between items-center w-full px-safe-margin py-base h-touch-target sticky">
+  <div class="flex items-center gap-base">
+    <button
+      class="hover:bg-surface-variant/50 rounded-full transition-colors p-xs active:scale-95 duration-100 ease-in-out"
+      onclick="toggleDrawer()">
+      <span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+    </button>
+    <h1 class="text-title-lg font-title-lg font-bold text-primary">Buy or Pass</h1>
+  </div>
+  <div class="flex items-center gap-sm bg-surface-container-low px-sm py-xs rounded-full">
+    <div id="sync-indicator" class="offline">● Offline</div>
+  </div>
+</header>
+
+<main class="flex-grow px-safe-margin safe-bottom">
+  <!-- Integrated Search Bar -->
+  <section class="mt-lg mb-lg">
+    <div class="relative flex items-center bg-surface-container-highest rounded-xl px-md h-touch-target shadow-sm">
+      <span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+      <input
+        class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface placeholder:text-on-surface-variant"
+        placeholder="Buscar productos en tienda..." type="text" />
+      <!-- <button class="material-symbols-outlined text-on-surface-variant"
+        data-icon="barcode_scanner">barcode_scanner</button> -->
+    </div>
+  </section>
+  <!-- Product Grid (Asymmetric Layout for Modern Feel) -->
+  <section id="view-list">
+
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <!-- Las Product Cards se inyectan aquí -->
+    </div>
+
+    <!-- El Centinela -->
+    <div id="infinite-scroll-sentinel" style="height: 20px;"></div>
+
+    <!-- Loader visual opcional -->
+    <div id="loading-spinner" class="hidden">Cargando más productos...</div>
+
+  </section>
+
+
+</main>
+<button onclick="showCreateProductForm()"
+  class="fixed bottom-8 right-safe-margin w-16 h-16 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-50">
+  <span class="material-symbols-outlined text-[36px]" data-icon="photo_camera" data-weight="fill"
+    style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</button>
+{% include "components/AddProductForm.html" %}
+{% endblock%}
+
+{% block extra_js %}
+
+<script src="https://unpkg.com/dexie/dist/dexie.js"></script>
+<script defer src="/static/js/db.js"></script>
+<script defer src="/static/js/camera.js"></script>
+<script defer src="/static/js/app.js"></script>
+<script>
+  function toggleDrawer() {
+    document.body.classList.toggle('drawer-open');
+  }
+</script>
+{% endblock%}

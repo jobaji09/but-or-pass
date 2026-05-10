@@ -4,12 +4,20 @@ from sqlalchemy.orm import Session
 from typing import List
 from datetime import datetime
 from fastapi.responses import FileResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import desc
 
-from app import models, schemas, crud, utils
+from app import auth, models, schemas, crud, utils
 from app.database import engine, Base, get_db
 
 # Create DB tables on startup
 Base.metadata.create_all(bind=engine)
+
+# Configuramos la carpeta de plantillas
+templates = Jinja2Templates(directory="templates")
 
 app = FastAPI(title="Buy or Pass API")
 
@@ -42,9 +50,20 @@ def create_product(
     return crud.create_product(db=db, product=product_in, image_path=image_path)
 
 
-@app.get("/products", response_model=List[schemas.Product], tags=["Inventory"])
-def read_products(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
-    return crud.get_products(db, skip=skip, limit=limit)
+@app.get("/products", response_model=schemas.PaginatedProducts, tags=["Inventory"])
+def read_products(page: int = 1, size: int = 10, db: Session = Depends(get_db)):
+    offset = (page - 1) * size
+    print(f"Fetching products with offset {offset} and limit {size}")
+    items = (
+        db.query(models.Product)
+        .order_by(desc(models.Product.created_at))
+        .offset(offset)
+        .limit(size)
+        .all()
+    )
+
+    print(f"Fetched {len(items)} products from database")
+    return {"items": items, "page": page}
 
 
 # --- SYNC ENDPOINTS ---
@@ -68,6 +87,27 @@ def get_new_updates(last_sync: datetime, db: Session = Depends(get_db)):
     return crud.get_updates_since(db, last_sync=last_sync)
 
 
-@app.get("/")
-async def read_index():
-    return FileResponse("static/index.html")
+@app.get("/", response_class=HTMLResponse)
+async def home(request: Request):
+    # Lógica simple: si no hay cookie de usuario, mandarlo al login
+    # user_session = request.cookies.get("session_id")
+
+    # if not user_session:
+    #     return templates.TemplateResponse(
+    #         request=request, name="login.html", context={"request": request}
+    #     )
+
+    return templates.TemplateResponse(
+        request=request, name="index.html", context={"user_name": "Jonathan"}
+    )
+
+
+@app.post("/login", tags=["Auth"])
+def login(
+    username: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)
+):
+    user = db.query(models.User).filter(models.User.username == username).first()
+    if not user or not auth.verify_password(password, user.hashed_password):
+        raise HTTPException(status_code=400, detail="Usuario o contraseña incorrectos")
+
+    return {"id": user.id, "username": user.username, "status": "success"}
