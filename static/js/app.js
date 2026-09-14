@@ -170,7 +170,7 @@ async function updateSyncStatus() {
     // Aprovechamos que hay conexión para intentar sincronizar
     syncWithServer();
   } else {
-    indicator.textContent = "● Local Mode";
+    indicator.textContent = "● Offline";
     indicator.classList.remove('online');
     indicator.classList.add('offline');
   }
